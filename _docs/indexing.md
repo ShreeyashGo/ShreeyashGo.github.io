@@ -6,7 +6,7 @@ Updated October 7, 2026. These settings take effect when this branch is publishe
 | --- | --- |
 | Home, About Me, research, publications, projects landing page, teaching, courses, hobbies, photography, contact, privacy | Crawlable and included in the sitemap |
 | Existing individual project pages | Their existing `noindex: true` is preserved; excluded from the sitemap pending the projects refresh |
-| Theme demonstration posts and empty blog | Crawlable with `noindex`; excluded from the sitemap and feeds |
+| Theme demonstration posts and blog landing page | Crawlable with `noindex`; excluded from the sitemap and feeds |
 | CV / Google Scholar redirects, sample redirect, 404 | `noindex`; excluded from the sitemap |
 | CSS, JavaScript, images, public globe data | Crawlable for rendering; excluded from the sitemap |
 | Worker source/configuration, internal documentation, local credential files | Excluded from the generated site; not protected by robots rules |
