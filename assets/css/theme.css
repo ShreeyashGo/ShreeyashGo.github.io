@@ -150,10 +150,9 @@ html[data-theme="dark"] :is(.btn-audio, .btn-audio:hover) { color: #e5a3b7; bord
 
 /* Blog, contact, and photography: never filter or invert photographs. */
 html[data-theme="dark"] :is(.blog-notes-page, .contact-page, .contact-intro) { color: var(--theme-muted); }
-html[data-theme="dark"] :is(.blog-notes-header h1, .blog-empty-copy .blog-empty-label, .contact-page h1, .contact-option h2, .contact-eyebrow) { color: var(--theme-accent); }
-html[data-theme="dark"] .blog-empty-label::before { background: var(--theme-accent); }
-html[data-theme="dark"] :is(.blog-empty, .blog-note-card, .contact-option, .gallery-item, .gallery-caption, .gallery-item.preserve-frame img) { background: var(--theme-surface); border-color: var(--theme-border); }
-html[data-theme="dark"] :is(.blog-empty-copy h2, .blog-note-card h2) { color: var(--theme-text); }
+html[data-theme="dark"] :is(.blog-notes-header h1, .contact-page h1, .contact-option h2, .contact-eyebrow) { color: var(--theme-accent); }
+html[data-theme="dark"] :is(.blog-note-card, .contact-option, .gallery-item, .gallery-caption, .gallery-item.preserve-frame img) { background: var(--theme-surface); border-color: var(--theme-border); }
+html[data-theme="dark"] .blog-note-card h2 { color: var(--theme-text); }
 html[data-theme="dark"] .contact-page :is(a, .contact-action) { color: var(--theme-accent); border-color: var(--theme-accent); }
 html[data-theme="dark"] .contact-option-primary { border-top-color: var(--theme-accent); }
 html[data-theme="dark"] .contact-option-primary .contact-action { background: var(--theme-accent); color: var(--theme-bg); }
@@ -161,7 +160,7 @@ html[data-theme="dark"] .contact-page .contact-action:hover { background: var(--
 html[data-theme="dark"] .contact-page a:focus-visible { outline-color: var(--theme-accent); }
 html[data-theme="dark"] .gallery-caption { color: var(--theme-muted); }
 /* Match the same SVG fallback on touch devices; the canvas reads the accent. */
-html[data-theme="dark"] .blog-empty-visual img { filter: brightness(0) saturate(100%) invert(84%) sepia(10%) saturate(402%) hue-rotate(51deg) brightness(90%) contrast(88%); }
+html[data-theme="dark"] .blog-upcoming-visual img { filter: brightness(0) saturate(100%) invert(84%) sepia(10%) saturate(402%) hue-rotate(51deg) brightness(90%) contrast(88%); }
 
 @media only screen and (max-width: 64em) {
     /* Keep the toggle available without opening the collapsed mobile menu. */

@@ -11,7 +11,7 @@ research_links:
   - title: "Projects"
     url: '/projects/'
     icon: projects
-    text: 'Earlier work in computer vision, image restoration, and machine learning.'
+    text: 'Selected work on reliable AI systems, structured reasoning, and computer vision.'
     link_text: 'Explore projects'
   - title: "Publications and Preprints"
     url: '/publications/'

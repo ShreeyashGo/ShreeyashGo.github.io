@@ -9,6 +9,27 @@ format: blog-notes
         <h1>{{ page.title | escape }}</h1>
         <p>{{ page.teaser | escape }}</p>
     </header>
+    {% assign featured = page.featured_article %}
+    {% if featured %}
+    {% if featured.remove_black_background %}{% include _diagram-background-filter.html id="blog-figure-matte" %}{% endif %}
+    <article class="blog-feature">
+        <a class="blog-feature-link" href="{{ featured.url | escape }}" aria-labelledby="blog-feature-title blog-feature-action">
+            <div class="blog-feature-copy">
+                <p class="blog-feature-meta">
+                    {{ featured.publisher | escape }} <span aria-hidden="true">·</span>
+                    <time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: '%B %-d, %Y' }}</time>
+                </p>
+                <h2 id="blog-feature-title">{{ featured.title | escape }}</h2>
+                <p>{{ featured.teaser | escape }}</p>
+                <span class="blog-feature-action" id="blog-feature-action">{{ featured.link_text | escape }} <span aria-hidden="true">↗</span></span>
+            </div>
+            <figure class="blog-feature-image">
+                <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | escape }}" width="768" height="221" decoding="async"{% if featured.remove_black_background %} style="filter: url(#blog-figure-matte)"{% endif %}>
+                {% if featured.image_caption %}<figcaption>{{ featured.image_caption | escape }}</figcaption>{% endif %}
+            </figure>
+        </a>
+    </article>
+    {% endif %}
     {% comment %}Theme demonstration posts are noindex and are not personal blog entries.{% endcomment %}
     {% assign blog_posts = site.posts | where_exp: 'post', 'post.noindex != true' %}
     {% if blog_posts.size > 0 %}
@@ -17,20 +38,14 @@ format: blog-notes
         {% include _blog-note-card.html post=post %}
         {% endfor %}
     </div>
-    {% else %}
-    <section class="blog-empty" aria-labelledby="blog-empty-title">
-        <div class="blog-empty-visual" data-blog-dots aria-hidden="true">
+    {% endif %}
+    <section class="blog-upcoming" aria-labelledby="blog-upcoming-title">
+        <div class="blog-upcoming-visual" data-blog-dots aria-hidden="true">
             <img src="{{ '/images/blog-dot-waves.svg' | relative_url }}" alt="" width="600" height="340" decoding="async">
             <canvas width="600" height="340" hidden></canvas>
         </div>
-        <div class="blog-empty-copy">
-            <p class="blog-empty-label">{{ page.empty_label | escape }}</p>
-            <h2 id="blog-empty-title">{{ page.empty_heading | escape }}</h2>
-            <p>{{ page.empty_text | escape }}</p>
-            <a href="{{ page.empty_link_url | relative_url }}">{{ page.empty_link_text | escape }}</a>
-        </div>
+        <h2 id="blog-upcoming-title">{{ page.upcoming_heading | escape }}</h2>
     </section>
-    {% endif %}
     {{ content }}
 </main>
 <script src="{{ '/assets/js/blog-dots.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

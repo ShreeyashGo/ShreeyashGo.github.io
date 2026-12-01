@@ -1,0 +1,28 @@
+---
+layout: page
+---
+<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="project-detail">
+    {% if page.context %}<p class="project-detail-context">{{ page.context | escape }}</p>{% endif %}
+    {{ content }}
+
+    {% assign figure = page.project_figure %}
+    {% if figure %}
+    {% if figure.remove_black_background %}{% include _diagram-background-filter.html id="project-detail-matte" %}{% endif %}
+    <figure class="project-detail-figure">
+        <img src="{{ figure.image | relative_url }}" alt="{{ figure.alt | escape }}"{% if figure.width and figure.height %} width="{{ figure.width }}" height="{{ figure.height }}"{% endif %}{% if figure.remove_black_background %} style="filter: url(#project-detail-matte)"{% endif %}>
+        <figcaption>{{ figure.caption | escape }}</figcaption>
+    </figure>
+    {% endif %}
+
+    {% if page.references %}
+    <nav class="project-detail-links" aria-label="Related reading">
+        {% for reference in page.references %}
+        {% assign url = reference.url %}
+        {% unless url contains '://' %}{% assign url = url | relative_url %}{% endunless %}
+        <a href="{{ url | escape }}">{{ reference.label | escape }} <span aria-hidden="true">{% if reference.url contains '://' %}↗{% else %}→{% endif %}</span></a>
+        {% endfor %}
+    </nav>
+    {% endif %}
+    <p class="project-detail-back"><a href="{{ '/projects/' | relative_url }}#{{ page.topic | escape }}">← All projects</a></p>
+</div>

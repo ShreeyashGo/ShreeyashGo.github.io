@@ -187,7 +187,7 @@ Optional `preserve_frame: true` contains the whole photograph instead of croppin
 
 The video section is temporarily disabled by commenting out `instagram_videos` in `pages/photovideo.md`; no video heading, player, or Instagram embed script is rendered. To restore it, uncomment `instagram_videos:` and only the desired entries (the Nirmaan video was the previously active entry). The page ends with a photo/video editing collaboration invitation linking to Contact; its text lives in `_layouts/photo-portfolio.html`.
 
-For a project, copy a card in `pages/projects.md` (`title`, `url`, `image`, `description`, optional `tags`) and create or update its Markdown writeup in `pages/projects/`. Card URLs must match the writeup’s `permalink`. Existing project writeups have `noindex: true`; revisit that deliberately when refreshing their content.
+Add new entries to a topic in `project_groups` in `pages/projects.md`. Each row uses a title, an image, a one-sentence description, short tags, and a verified `year`. Use the publication or presentation year when applicable. Set `ongoing: true` to show a start year through the present, or `year_note: Added` when only the year the write-up first appeared is known. An optional `experiments` list places entries in a compact subsection of that topic. Set each entry's URL to a write-up in `pages/projects/` and list paper, blog, or related-site links in the write-up. Keep each topic ID unique so its jump link works.
 
 ## Plain text, HTML, and Markdown
 
@@ -223,7 +223,7 @@ Edit page `meta_title` and `meta_description` for search snippets; `_config.yml`
 
 ## Blog notes
 
-Edit the heading, teaser, and `empty_*` fields in `pages/blog.md` to change the empty blog copy and its fallback research link. The original dot-wave SVG is the fallback for touchscreens or disabled JavaScript. On devices with hover, `blog-dots.js` paints the same pattern on a canvas: nearby dots shift and brighten under the cursor, then reset when it leaves. Reduced-motion mode keeps positions fixed. Drawing is event-driven, with no timer, continuous animation loop, or third-party embed.
+Edit `featured_article` in `pages/blog.md` to change the article link, title, thumbnail, and preview text. The DoorDash thumbnail is Figure 9 from the linked article. The dot-wave graphic sits beside `upcoming_heading`. Its original SVG is the fallback for touchscreens or disabled JavaScript. On devices with hover, `blog-dots.js` paints the same pattern on canvas. Nearby dots shift and brighten under the cursor, then reset when it leaves. Reduced-motion mode keeps positions fixed.
 
 When ready to publish a note, create `_posts/YYYY-MM-DD-your-title.md` outside `_posts/design/`:
 
@@ -237,7 +237,7 @@ categories: [notes]
 Your article in Markdown starts here.
 ```
 
-Jekyll orders posts by date, newest first. The blog layout automatically replaces the empty state with article cards when eligible posts exist; `noindex: true` posts (including the theme demonstrations) are omitted. Future-dated posts are not published by the usual build until their date arrives. When the first real article is ready, review and remove the empty blog page's `noindex: true` and `sitemap: false` deliberately so the blog landing page can be indexed too.
+Jekyll orders local posts by date, newest first, and lists eligible posts below the featured article. Theme demonstrations and other posts with `noindex: true` are omitted. Future-dated posts are published when their date arrives. Review the blog landing page's `noindex: true` and `sitemap: false` when the first local post is published.
 
 ## Where appearance and behavior live
 
@@ -249,10 +249,10 @@ Jekyll orders posts by date, newest first. The blog layout automatically replace
 | Publication cards and native abstracts | `_layouts/publications.html`, `_includes/_publication-card.html`; `assets/css/publications.css` |
 | Research overview / navigation cards | `_layouts/research.html`, `_includes/_research-link-card.html`; `assets/css/research.css` |
 | Contact options | `_layouts/contact.html`, `_includes/_contact-option.html`; `assets/css/contact.css` |
-| Embedded CV | `pages/cv.md`, `_layouts/cv.html`; `assets/css/cv.css` |
+| CV PDF and shortcut | `assets/pdf/shreeyash_gowaikar_cv.pdf`, `pages/cv.md`, `_data/navigation.yml` |
 | Teaching | `pages/teaching.md`, `_includes/_teaching-card.html`; `assets/css/teaching.css` |
 | Gallery and lightbox | `_layouts/photo-portfolio.html`, `_includes/_photo-card.html`; `assets/css/photography.css`, `assets/js/photography.js` |
-| Blog empty state and future article list | `_layouts/blog-notes.html`, `_includes/_blog-note-card.html`; `assets/css/blog-notes.css`, `assets/js/blog-dots.js`, `images/blog-dot-waves.svg` |
+| Field Notes feature, article list, and dot-wave teaser | `_layouts/blog-notes.html`, `_includes/_blog-note-card.html`; `assets/css/blog-notes.css`, `assets/js/blog-dots.js`, `images/blog-dot-waves.svg` |
 | Globe / recording / stored aggregates | `assets/js/visitor-globe.js`, `assets/js/visitor-counter.js`, `cloudflare/visitor-counter/worker.mjs`, `schema.sql`, `counter.test.mjs` |
 | Shared page shell | `_layouts/default.html`, `_includes/_head.html`, `_navigation.html`, `_footer.html`, `_footer_scripts.html` |
 | Shared theme | `assets/css/styles_feeling_responsive.scss`, `_sass/`, `assets/js/javascript.js` and `javascript.min.js` |
@@ -263,9 +263,7 @@ The theme’s minified JavaScript bundle is served to visitors; keep both bundle
 
 ### CV and profile shortcuts
 
-`/CV/` embeds the existing Google Drive PDF inside the shared site shell. The “Open in new tab” link opens the normal Drive viewer and remains available if the embedded preview fails. The PDF stays in Drive; replace its contents using Drive's file-version tools to keep the existing file ID, or update `drive_file_id` in `pages/cv.md` when switching files. The surrounding page follows the site theme; the PDF viewer keeps Google's appearance.
-
-For visitors to see the PDF without signing in, its Drive access must allow anyone with the link to view. Download, print, and copy controls must be restricted in the file's Drive sharing settings; embedding alone does not disable them or prevent screenshots. No Drive permissions are changed by the site code.
+The CV navigation link opens `/assets/pdf/shreeyash_gowaikar_cv.pdf` directly. The old `/CV/` URL redirects to the same file. Replace the PDF at that path with the version prepared for public sharing, with the phone number removed, then deploy as usual.
 
 `/linkedin/` redirects to the LinkedIn profile, just as `/GoogleScholar/` redirects to Scholar. Their destinations live in `pages/linkedin.md` and `pages/googleScholar.md`.
 

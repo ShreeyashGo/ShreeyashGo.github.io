@@ -1,9 +1,10 @@
 ---
-layout: page
+layout: project_detail
 title: "Study of Different Super-Resolution Algorithms"
 subheadline: no
 permalink: "/projects/superRes/"
 header: no
+topic: computer-vision-and-ml
 show_meta: True
 categories:
     - project
@@ -11,29 +12,19 @@ tags:
     - Super Resolution
     - Computer Vision
 noindex: true
-
+context: SAiDL induction assignment
+references:
+  - label: Code
+    url: https://github.com/ShreeyashGo/SAiDL_Spring_Assignment/tree/main/CV
 ---
 
-This project was done as a part of my submission for SAiDL induction assignment.
-
-[Code](https://github.com/ShreeyashGo/SAiDL_Spring_Assignment/tree/main/CV)
-
-<b><emp><u>Abstract</u></emp></b>: SuperResolution is the method of increasing the resolution and upsampling the images. Through this Project, I compared the results of popular algorithms like SRCNN and SRResNet with the traditional interpolation methods of bicubic and lanczos. I used the Oxford-IIIT PET dataset for the same.
+Upsampling an image increases its size, but recovering convincing detail is a separate problem. This study compares two learned super-resolution methods, SRCNN and SRResNet, with bicubic and Lanczos interpolation on the Oxford-IIIT Pet dataset. The examples show how the methods reconstruct the same inputs, making differences in the recovered textures and fine detail easier to see.
 
 <div class = "row">
 <div class ="small-12 large-12 column">
     <figure>
-        <img src="/images/projects/SuperRes/res.jpg" style="width:100%" class="figbig">
+        <img src="/images/projects/SuperRes/res.jpg" style="width:100%" alt="Side-by-side outputs from the image super-resolution methods.">
         <figcaption>The results</figcaption>
-    </figure>   
+    </figure>
 </div>
 </div>
-
-<style>
-    .fig:hover{
-        transform: scale(2);
-    }
-    .figbig:hover{
-        transform: scale(1.2);
-    }
-</style>

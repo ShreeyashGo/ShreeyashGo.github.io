@@ -1,0 +1,26 @@
+{% assign item = include.item %}
+{% assign heading = include.heading | default: "h3" %}
+{% if item.remove_black_background %}
+    {% assign matte_id = item.url | slugify | prepend: "project-matte-" %}
+    {% include _diagram-background-filter.html id=matte_id %}
+{% endif %}
+<article class="project-entry">
+    <a class="project-entry-link" href="{{ item.url | relative_url }}">
+        <div class="project-card-image{% if item.diagram %} project-card-diagram{% endif %}{% if item.mark %} project-card-mark{% endif %}">
+            <img src="{{ item.image | relative_url }}" alt="" loading="lazy" decoding="async"{% if item.remove_black_background %} style="filter: url(#{{ matte_id | escape }})"{% endif %}>
+        </div>
+        <div class="project-entry-copy">
+            <{{ heading }} class="project-entry-title">{{ item.title | escape }}</{{ heading }}>
+            <p class="project-description">{{ item.description | escape }}</p>
+            {% if item.tags %}<p class="project-tags">{{ item.tags | join: ' · ' | escape }}</p>{% endif %}
+        </div>
+        <div class="project-entry-meta">
+            {% if item.year %}
+            <span class="project-year">
+                {% if item.year_note %}{{ item.year_note | escape }} {% endif %}<time datetime="{{ item.year }}">{{ item.year }}</time>{% if item.ongoing %}–present{% endif %}
+            </span>
+            {% endif %}
+            <span class="project-entry-arrow" aria-hidden="true">→</span>
+        </div>
+    </a>
+</article>

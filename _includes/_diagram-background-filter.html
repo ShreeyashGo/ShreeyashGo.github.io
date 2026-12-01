@@ -1,0 +1,11 @@
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <filter id="{{ include.id | escape }}" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 3 3 0 -.6" result="matte"/>
+            <!-- Close the small gaps made by dark text inside the colored shapes. -->
+            <feMorphology in="matte" operator="dilate" radius="3"/>
+            <feMorphology operator="erode" radius="3" result="shapes"/>
+            <feComposite in="SourceGraphic" in2="shapes" operator="in"/>
+        </filter>
+    </defs>
+</svg>

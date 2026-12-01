@@ -16,19 +16,21 @@
     var width = 600;
     var height = 340;
     var radius = 75;
+    var columns = 60;
+    var rows = 32;
 
     // The same wave geometry as the static SVG fallback.
-    for (var row = 0; row < 25; row++) {
-        for (var col = 0; col < 47; col++) {
-            var u = col * 12.3 + 17;
-            var v = row * 12.1 + 24;
-            var wave = (Math.sin(u / 65 + v / 42) + 1) / 2;
+    for (var row = 0; row < rows; row++) {
+        for (var col = 0; col < columns; col++) {
+            var u = 17 + col * (width - 34) / (columns - 1);
+            var v = 24 + row * (height - 50) / (rows - 1);
+            var wave = (Math.sin(u / 108 + v / 78) + 1) / 2;
             var edge = Math.exp(-(Math.pow((u - 300) / 280, 4) + Math.pow((v - 170) / 155, 4)));
             points.push({
-                x: u + 7 * Math.sin(v / 35 + u / 75),
-                y: v + 14 * Math.sin(u / 63 + v / 91),
-                radius: 0.65 + 0.65 * wave,
-                opacity: 0.18 + 0.65 * edge * wave
+                x: u + 7 * Math.sin(v / 54 + u / 116),
+                y: v + 14 * Math.sin(u / 102 + v / 136),
+                radius: 0.65 + 0.46 * wave,
+                opacity: 0.27 + 0.57 * edge * wave
             });
         }
     }

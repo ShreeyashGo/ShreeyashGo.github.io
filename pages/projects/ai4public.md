@@ -1,9 +1,10 @@
 ---
-layout: page
+layout: project_detail
 title: "AI for Public Spaces"
 subheadline: no
 permalink: "/projects/ai4public/"
 header: no
+topic: responsible-ai
 show_meta: True
 categories:
     - project
@@ -12,37 +13,30 @@ tags:
     - Learning to Rank
     - Computer Vision
 noindex: true
+references:
+  - label: AI-EDI-SPACE paper
+    url: https://arxiv.org/abs/2411.00956
 ---
 
-This project was done as under the supervision of Prof. Shin Koseki, as a part of my MITACS Globalink Research Internship at the Université de Montréal.
+What makes a public space feel welcoming, and whose judgments shape that assessment? AI-EDI-SPACE uses a co-design process to define qualities of public spaces with input from participants from varied backgrounds. The dataset pairs street-view images of Greater Montréal with comparative judgments on those qualities. A computer vision model learns to rank the images using those judgments, providing a starting point for bringing residents’ perspectives into public-space assessment.
 
-<b><emp><u>Abstract</u></emp></b>: Most commonplace products are generally created by a particular group of learned individuals, and the users play only a small role in the design, ideation and execution of the product. A similar workflow was observed with the development of Public Spaces, where learned urban planners designed and created urban places that the people used. This workflow is now slowly transforming into a more collaborative workflow where the users and other stakeholders are directly involved in the imagination and design of the Public Spaces. However, the collaborative design process is tedious and takes a long duration if the Public Space is to be used by many people. Additionally, there is a risk of inculcating a representation bias while choosing the population for collaborative designing. To solve this problem, we propose an AI solution where we use Computer Vision Algorithms to rank Public Spaces as per multiple Public Perception criteria. We created a dataset of Streetview images of the Montreal Metropolitan Area, with care to attenuate Representation bias by including people from different age groups, genders, sexualities and ethnicities. We also created a Computer Vision Algorithm to rank these street view images according to various criteria that were decided after an extensive literature review and multiple discussions with the participants. 
+MITACS Globalink Research Internship at the Université de Montréal, supervised by Prof. Shin Koseki.
 
 <div class = "row">
 <div class ="small-12 large-12 column">
     <figure>
-        <img src="/images/projects/ai4public/cover.jpg" style="width:50%" class="figbig">
+        <img src="/images/projects/ai4public/cover.jpg" style="width:50%" alt="Example street-view image from the AI-EDI-SPACE dataset.">
         <figcaption>An Example of one datapoint from our Dataset</figcaption>
-    </figure>   
+    </figure>
 </div>
 </div>
 
 <div class = "row">
 <div class ="small-12 large-12 column">
     <figure>
-        <img src="/images/projects/ai4public/results.jpg" style="width:100%" class="figbig">
+        <img src="/images/projects/ai4public/results.jpg" style="width:100%" alt="Street-view images ranked by how inviting or welcoming they appear.">
         <figcaption>An Example of results for the class "Inviting/Welcoming" where the topmost row are the highest ranked images, second row is the lowest ranked images and the third row is a spectrum from the lowest to the highest ranked images</figcaption>
-    </figure>   
+    </figure>
 </div>
 
 </div>
-
-
-<style>
-    .fig:hover{
-        transform: scale(2);
-    }
-    .figbig:hover{
-        transform: scale(1.2);
-    }
-</style>
